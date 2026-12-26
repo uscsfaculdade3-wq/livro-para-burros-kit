@@ -1,326 +1,260 @@
-
 @echo off
-setlocal DisableDelayedExpansion
-
-rem ============================================================
-rem ENVIO INDEPENDENTE DO KIT DO ALUNO PARA O GITHUB
-rem Repositorio: uscsfaculdade3-wq/livro-para-burros-kit
-rem ============================================================
-
+setlocal EnableExtensions DisableDelayedExpansion
+chcp 65001 >nul
 cd /d "%~dp0"
+
+title GitHub - Kit do Aluno
 
 set "REPO=https://github.com/uscsfaculdade3-wq/livro-para-burros-kit.git"
 set "EMAIL=358897091+uscsfaculdade3-wq@users.noreply.github.com"
-set "USUARIO=uscsfaculdade3-wq"
-set "LOG=%TEMP%\envio_kit_aluno_%RANDOM%.log"
+set "LOG=%TEMP%\envio_kit_%RANDOM%.log"
 set "MSG=Atualiza Kit do Aluno"
 
 echo.
 echo ============================================================
-echo          ENVIO DO KIT DO ALUNO PARA O GITHUB
+echo             ENVIO DO KIT DO ALUNO
 echo ============================================================
 echo.
-echo Pasta local: %CD%
+echo Pasta: %CD%
 echo Repositorio: %REPO%
-echo E-mail: %EMAIL%
 echo.
-echo ATENCAO: O repositorio e PUBLICO.
-echo Confira se esta e realmente a pasta do KIT DO ALUNO.
-echo.
-pause
-
-rem ------------------------------------------------------------
-rem 1. VERIFICAR GIT
-rem ------------------------------------------------------------
 
 where git >nul 2>nul
 if errorlevel 1 goto SEM_GIT
 
-git --version
+if not exist ".git" goto SEM_REPOSITORIO
+
+for /f "delims=" %%A in ('git rev-parse --show-toplevel 2^>nul') do set "RAIZ=%%A"
+if not defined RAIZ goto ERRO
+
+echo Repositorio local:
+echo %RAIZ%
 echo.
-
-rem ------------------------------------------------------------
-rem 2. CRIAR REPOSITORIO INDEPENDENTE NESTA PASTA
-rem Mesmo que exista outro repositorio na pasta superior.
-rem ------------------------------------------------------------
-
-if exist ".git" goto REPOSITORIO_EXISTE
-
-echo Criando repositorio Git independente nesta pasta...
-git init -b main > "%LOG%" 2>&1
-if errorlevel 1 goto ERRO_LOG
-
-goto CONFIGURAR
-
-:REPOSITORIO_EXISTE
-
-echo Repositorio Git proprio encontrado nesta pasta.
-
-if exist ".git\rebase-merge" goto OPERACAO_PENDENTE
-if exist ".git\rebase-apply" goto OPERACAO_PENDENTE
-if exist ".git\MERGE_HEAD" goto OPERACAO_PENDENTE
-
-:CONFIGURAR
-
-rem ------------------------------------------------------------
-rem 3. CONFIGURAR IDENTIDADE
-rem ------------------------------------------------------------
-
-set "NOME="
-for /f "delims=" %%A in ('git config user.name') do set "NOME=%%A"
-
-if defined NOME goto CONFIGURAR_EMAIL
-
-set /p NOME=Digite seu nome para os commits:
-if not defined NOME goto CONFIGURAR
-
-git config user.name "%NOME%"
-if errorlevel 1 goto ERRO
-
-:CONFIGURAR_EMAIL
-
-git config user.email "%EMAIL%"
-if errorlevel 1 goto ERRO
-
-git config credential.https://github.com.username %USUARIO%
-if errorlevel 1 goto ERRO
-
-rem ------------------------------------------------------------
-rem 4. VERIFICAR E CONFIGURAR O REMOTO
-rem ------------------------------------------------------------
 
 set "URL="
 for /f "delims=" %%A in ('git remote get-url origin 2^>nul') do set "URL=%%A"
 
 if not defined URL goto ADICIONAR_REMOTO
+if /i not "%URL%"=="%REPO%" goto REMOTO_ERRADO
 
-if /i "%URL%"=="%REPO%" goto REMOTO_CORRETO
-
-echo.
-echo O repositorio remoto desta pasta e diferente do esperado.
-echo Remoto encontrado: %URL%
-echo Remoto esperado: %REPO%
-echo.
-echo O script nao vai substituir outro endereco automaticamente.
-goto FIM
+goto REMOTO_OK
 
 :ADICIONAR_REMOTO
-
-echo.
-echo Adicionando repositorio remoto...
+echo Configurando o remoto correto...
 git remote add origin "%REPO%"
 if errorlevel 1 goto ERRO
 
-goto REMOTO_CORRETO
+:REMOTO_OK
 
-:REMOTO_CORRETO
-
-echo.
-echo Repositorio remoto confirmado:
+echo Remoto confirmado:
 git remote -v
 
-rem ------------------------------------------------------------
-rem 5. DEFINIR BRANCH
-rem ------------------------------------------------------------
+git config user.email "%EMAIL%"
+if errorlevel 1 goto ERRO
+
+set "NOME="
+for /f "delims=" %%A in ('git config user.name') do set "NOME=%%A"
+
+if not defined NOME (
+    set /p NOME=Digite seu nome para os commits:
+    if not defined NOME goto ERRO
+    git config user.name "%NOME%"
+    if errorlevel 1 goto ERRO
+)
+
+rem Detectar operacoes pendentes sem descartar nada
+for /f "delims=" %%A in ('git rev-parse --git-path rebase-merge') do set "P=%%A"
+if exist "%P%" goto OPERACAO_PENDENTE
+
+for /f "delims=" %%A in ('git rev-parse --git-path rebase-apply') do set "P=%%A"
+if exist "%P%" goto OPERACAO_PENDENTE
+
+for /f "delims=" %%A in ('git rev-parse --git-path MERGE_HEAD') do set "P=%%A"
+if exist "%P%" goto OPERACAO_PENDENTE
+
+for /f "delims=" %%A in ('git rev-parse --git-path CHERRY_PICK_HEAD') do set "P=%%A"
+if exist "%P%" goto OPERACAO_PENDENTE
 
 git branch -M main
 if errorlevel 1 goto ERRO
 
-rem ------------------------------------------------------------
-rem 6. PREPARAR ARQUIVOS
-rem ------------------------------------------------------------
+echo.
+echo Consultando GitHub...
+git fetch origin
+if errorlevel 1 goto ERRO
 
 echo.
-echo Preparando arquivos do Kit do Aluno...
+echo Preparando arquivos do Kit...
 
-git add -A -- . ":(exclude)CLAUDE.md" ":(exclude).claude" ":(exclude).env" ":(exclude)**/.env" ":(exclude)**/CLAUDE.md" ":(exclude)**/.claude/**" > "%LOG%" 2>&1
+rem Ignorar os fragmentos de texto acidentais.
+rem Os arquivos permanecem no computador.
+git -c core.safecrlf=false add -A -- . ^
+ ":(exclude)CLAUDE.md" ^
+ ":(exclude).claude" ^
+ ":(exclude).env" ^
+ ":(exclude)**/.env" ^
+ ":(exclude)**/CLAUDE.md" ^
+ ":(exclude)**/.claude/**" ^
+ ":(exclude)ar,*" ^
+ ":(exclude)*terceiros*"
 
-if errorlevel 1 goto ERRO_LOG
+if errorlevel 1 goto ERRO
+
+echo.
+echo Estado dos arquivos:
+git status --short
 
 git diff --cached --quiet
-if not errorlevel 1 goto SEM_ALTERACOES
+if not errorlevel 1 goto SINCRONIZAR
 
 echo.
 echo ============================================================
-echo ARQUIVOS QUE SERAO PUBLICADOS
+echo           ARQUIVOS PREPARADOS PARA COMMIT
 echo ============================================================
 git --no-pager diff --cached --name-status
 
 echo.
-echo ATENCAO: Confira os arquivos antes de publicar.
 set "OK="
-set /p OK=Digite S para confirmar o envio:
-
+set /p OK=Confirma a criacao do commit? Digite S:
 if /i not "%OK%"=="S" goto CANCELADO
 
-rem ------------------------------------------------------------
-rem 7. CRIAR COMMIT
-rem ------------------------------------------------------------
+set "MSG="
+set /p MSG=Mensagem do commit:
+if not defined MSG set "MSG=Atualiza Kit do Aluno"
 
-echo.
-echo Criando commit...
-
-set "ARQUIVO_MSG=%TEMP%\kit_aluno_msg_%RANDOM%.txt"
->"%ARQUIVO_MSG%" echo %MSG%
-
-git commit -F "%ARQUIVO_MSG%" > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-
-del /q "%ARQUIVO_MSG%" >nul 2>nul
-
-type "%LOG%"
-
-if not "%RC%"=="0" goto ERRO
-
-goto SINCRONIZAR
-
-:SEM_ALTERACOES
-
-echo.
-echo Nenhuma alteracao nova encontrada nos arquivos.
-echo Verificando se existe algo pendente para sincronizar...
-
-rem ------------------------------------------------------------
-rem 8. CONSULTAR REPOSITORIO REMOTO
-rem ------------------------------------------------------------
+git commit -m "%MSG%"
+if errorlevel 1 goto ERRO
 
 :SINCRONIZAR
 
 echo.
-echo Consultando GitHub...
+echo Atualizando referencias remotas...
+git fetch origin
+if errorlevel 1 goto ERRO
 
-git ls-remote --exit-code --heads origin main > "%LOG%" 2>&1
-set "RC=%errorlevel%"
+git show-ref --verify --quiet refs/remotes/origin/main
+if errorlevel 1 goto ENVIAR
 
-if "%RC%"=="2" goto ENVIAR
-if not "%RC%"=="0" goto ERRO_LOG
-
-rem ------------------------------------------------------------
-rem 9. BAIXAR E INTEGRAR ALTERACOES REMOTAS
-rem ------------------------------------------------------------
+git merge-base HEAD origin/main >nul 2>nul
+if errorlevel 1 goto HISTORICOS_DIFERENTES
 
 echo.
-echo Baixando atualizacoes do GitHub...
-
-git fetch origin main > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-type "%LOG%"
-
-if not "%RC%"=="0" goto ERRO
-
-echo.
-echo Integrando arquivos locais e remotos...
-
-git merge --no-edit --allow-unrelated-histories origin/main > "%LOG%" 2>&1
-set "RC=%errorlevel%"
-type "%LOG%"
-
-if not "%RC%"=="0" goto CONFLITO
-
-rem ------------------------------------------------------------
-rem 10. ENVIAR PARA O GITHUB
-rem ------------------------------------------------------------
+echo Integrando atualizacoes do GitHub...
+git rebase origin/main
+if errorlevel 1 goto CONFLITO
 
 :ENVIAR
 
 echo.
-echo Enviando Kit do Aluno para o GitHub...
+echo Enviando exclusivamente o Kit do Aluno...
+git push -u origin main
+if errorlevel 1 goto ERRO_PUSH
 
-git push -u origin main > "%LOG%" 2>&1
-set "RC=%errorlevel%"
+echo.
+echo Verificando sincronizacao...
+git fetch origin
+if errorlevel 1 goto ERRO
 
-type "%LOG%"
+set "AHEAD="
+set "BEHIND="
 
-if not "%RC%"=="0" goto ERRO
+for /f "tokens=1,2" %%A in ('git rev-list --left-right --count main...origin/main') do (
+    set "AHEAD=%%A"
+    set "BEHIND=%%B"
+)
 
-rem ------------------------------------------------------------
-rem 11. CONFERENCIA FINAL
-rem ------------------------------------------------------------
+if not "%AHEAD%"=="0" goto DIVERGENCIA
+if not "%BEHIND%"=="0" goto DIVERGENCIA
 
 echo.
 echo ============================================================
-echo             ENVIO CONCLUIDO COM SUCESSO
+echo          KIT ENVIADO E SINCRONIZADO
 echo ============================================================
 echo.
 echo Repositorio:
 echo %REPO%
 echo.
-echo Branch:
-echo main
-echo.
-echo Ultimo commit:
 git log -1 --oneline
 echo.
-echo Situacao local:
+echo Situacao:
 git status -sb
 echo.
-echo Abra o repositorio para conferir:
+echo Arquivos locais ignorados continuam no computador.
+echo.
+echo Confira:
 echo https://github.com/uscsfaculdade3-wq/livro-para-burros-kit
 goto FIM
 
-rem ------------------------------------------------------------
-rem TRATAMENTO DE ERROS
-rem ------------------------------------------------------------
-
 :CONFLITO
-
 echo.
 echo ============================================================
-echo CONFLITO NA INTEGRACAO
+echo        CONFLITO EXIGE RESOLUCAO
 echo ============================================================
 echo.
-echo O Git encontrou arquivos que precisam de resolucao manual.
-echo Nenhuma alteracao sera apagada automaticamente.
-echo.
-echo Execute no Git Bash:
-echo git status
-echo.
-echo Resolva os conflitos antes de tentar novo envio.
+echo Nenhuma versao sera escolhida automaticamente.
+echo O Git preservara os arquivos e o estado do rebase.
+git status
 goto FIM
 
 :OPERACAO_PENDENTE
-
 echo.
-echo Existe uma operacao Git pendente nesta pasta.
-echo O script nao vai cancela-la automaticamente.
-echo Execute git status para verificar.
+echo Existe uma operacao Git pendente.
+echo O BAT nao vai descartar nem resolver conflitos por suposicao.
+git status
 goto FIM
 
-:CANCELADO
-
+:HISTORICOS_DIFERENTES
 echo.
-echo Envio cancelado pelo usuario.
+echo Os historicos local e remoto nao possuem base comum.
+echo Nenhuma integracao automatica sera feita.
+goto FIM
+
+:ERRO_PUSH
+echo.
+echo Falha no envio ao GitHub.
+echo Verifique a conexao e tente novamente.
+git status -sb
+goto FIM
+
+:DIVERGENCIA
+echo.
+echo A verificacao encontrou diferencas entre local e remoto.
+echo Nenhum envio forcado sera feito.
+git status -sb
+goto FIM
+
+:REMOTO_ERRADO
+echo.
+echo ERRO: remoto diferente do esperado.
+echo Encontrado: %URL%
+echo Esperado: %REPO%
+goto FIM
+
+:SEM_REPOSITORIO
+echo.
+echo ERRO: esta pasta nao possui repositorio Git proprio.
 goto FIM
 
 :SEM_GIT
-
 echo.
 echo Git nao encontrado.
-echo Instale pelo endereco:
 echo https://git-scm.com/download/win
 goto FIM
 
-:ERRO_LOG
-
+:CANCELADO
 echo.
-echo ============================================================
-echo ERRO NO GIT
-echo ============================================================
-if exist "%LOG%" type "%LOG%"
+echo Operacao cancelada.
 goto FIM
 
 :ERRO
-
 echo.
-echo ============================================================
-echo OPERACAO NAO CONCLUIDA
-echo ============================================================
-echo Verifique a mensagem de erro acima.
-echo Nenhum envio foi confirmado.
+echo OPERACAO NAO CONCLUIDA.
+if exist "%LOG%" type "%LOG%"
+git status -sb
+goto FIM
 
 :FIM
-
 if exist "%LOG%" del /q "%LOG%" >nul 2>nul
-
 echo.
 pause
+endlocal
