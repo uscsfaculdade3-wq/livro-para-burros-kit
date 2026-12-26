@@ -1,6 +1,6 @@
 # Padaria do Seu Zé
 
-Bem-vindo ao projeto que acompanha o livro **GitHub para Burros**.
+Bem-vindo ao projeto que acompanha o livro **Git e GitHub sem Drama**.
 
 Aqui está o projeto como ele fica no final. Se algo que você digitou não funcionar, compare com estes arquivos. Não precisa entender tudo agora.
 
