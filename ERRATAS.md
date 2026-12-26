@@ -5,3 +5,4 @@
 | 26/12/2026 | 1ª edição (revisão de 26/12/2026) | 7 a 11 | Conferência com `git status` |
 | 26/12/2026 | 1ª edição (revisão de 26/12/2026) | Vários | Links no PDF, definições, checkpoints, tabela de comandos, comprovação dos desafios |
 | 26/12/2026 | 1ª edição (revisão de 26/12/2026) | 1, 5, 13, 14, 16 e anexos | `git init -b main`, `git pull` após a licença, ajustes na publicação, avisos e novas páginas de consulta |
+| 26/12/2026 | 1ª edição (revisão de 26/12/2026) | 5, 11, 12, 14 a 16 e anexos | Mapa visual, conflito antes e depois, teste completo, links curtos, QR Code e créditos |

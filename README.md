@@ -17,6 +17,8 @@ No começo, o seu projeto terá menos produtos e menos estilos. Isso é normal. 
 | `testar.sh` e `testar.yml` | 14 |
 | Visual do site e `publicar.yml` | 16 |
 
+O `testar.sh` do kit é a versão melhorada (capítulo 16). No capítulo 14, o seu teste tem só uma linha.
+
 Correções do livro: veja [ERRATAS.md](ERRATAS.md). Uso do código: veja [LICENSE](LICENSE).
 
 ## Comece aqui
