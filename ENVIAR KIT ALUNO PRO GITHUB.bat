@@ -1,8 +1,8 @@
 @echo off
 setlocal DisableDelayedExpansion
 cd /d "%~dp0"
-set "REPO=https://github.com/ebj355/livro-para-burros-kit.git"
-set "EMAIL=165946425+ebj355@users.noreply.github.com"
+set "REPO=https://github.com/uscsfaculdade3-wq/livro-para-burros-kit.git"
+set "EMAIL=358897091+uscsfaculdade3-wq@users.noreply.github.com"
 set "LOG=%TEMP%\envio_kit_aluno_%RANDOM%.log"
 
 echo ===== Enviar KIT DO ALUNO para o GitHub =====
@@ -41,9 +41,17 @@ if errorlevel 1 goto ERRO
 git config user.email "%EMAIL%"
 if errorlevel 1 goto ERRO
 
+rem --- Faz o login pedir a conta certa ---
+git config credential.https://github.com.username uscsfaculdade3-wq
 set "URL="
 for /f "delims=" %%A in ('git remote get-url origin 2^>nul') do set "URL=%%A"
 if not defined URL goto NOVO_REMOTO
+rem --- Troca o endereco da conta antiga pelo da conta nova ---
+if /i not "%URL%"=="https://github.com/ebj355/livro-para-burros-kit.git" goto CONFERE
+git remote set-url origin "%REPO%"
+if errorlevel 1 goto ERRO
+set "URL=%REPO%"
+:CONFERE
 if /i "%URL%"=="%REPO%" goto PREPARAR
 echo O endereco configurado nesta pasta e diferente do esperado.
 echo Configurado: %URL%
