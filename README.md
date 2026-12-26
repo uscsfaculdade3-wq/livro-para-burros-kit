@@ -4,6 +4,21 @@ Bem-vindo ao projeto que acompanha o livro **GitHub para Burros**.
 
 Aqui está o projeto como ele fica no final. Se algo que você digitou não funcionar, compare com estes arquivos. Não precisa entender tudo agora.
 
+## Atenção: este é o resultado final
+
+No começo, o seu projeto terá menos produtos e menos estilos. Isso é normal. Use este material para comparar e consultar, sem pular os exercícios.
+
+| Parte | Entra no capítulo |
+|---|---|
+| Cardápio e README | 5 |
+| Panetone | 9 |
+| Endereço no README | 10 |
+| `.gitignore` | 13 |
+| `testar.sh` e `testar.yml` | 14 |
+| Visual do site e `publicar.yml` | 16 |
+
+Correções do livro: veja [ERRATAS.md](ERRATAS.md). Uso do código: veja [LICENSE](LICENSE).
+
 ## Comece aqui
 
 | Se você quer... | Faça isto |
