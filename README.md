@@ -29,6 +29,7 @@ Correções do livro: veja [ERRATAS.md](ERRATAS.md). Uso do código: veja [LICEN
 | Ver o site | Abra `index.html` |
 | Conferir o código | Abra o arquivo no Bloco de Notas |
 | Rodar o teste | No Git Bash, dentro da pasta: `bash testar.sh` |
+| Fazer o teste extra (opcional) | `bash testar-completo.sh` |
 | Publicar | Siga o capítulo 16 do livro |
 
 > No Windows, ative a exibição de **itens ocultos** e **extensões de nomes de arquivos** para ver `.github` e `.gitignore`.
