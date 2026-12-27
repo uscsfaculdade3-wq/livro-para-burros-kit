@@ -1,5 +1,23 @@
 # Erratas e atualizações
 
+Correções técnicas do livro, por versão.
+
+| Versão | Data | Página | Problema | Correção |
+|---|---|---|---|---|
+| 1.0.1 | 26/12/2026 | 17 | Texto cortado na tabela de comandos | “voltar uma pasta.” |
+| 1.0.1 | 26/12/2026 | 24 a 27 | Frases divididas entre páginas | Cada frase termina na própria página |
+| 1.0.1 | 26/12/2026 | 42 | Captura de outro projeto | Ilustração do projeto padaria com index.html |
+| 1.0.1 | 26/12/2026 | 47 a 125 | Nomes de botões traduzidos | Nome em inglês com a tradução |
+| 1.0.1 | 26/12/2026 | 70 | Faltava envio após remover o .env | Inclusão de git push |
+| 1.0.1 | 26/12/2026 | 81 | Quadro de segurança misturava recursos | Uma linha para cada recurso |
+| 1.0.1 | 26/12/2026 | 82 | Recuperação de conta | Suporte não restaura sem meio de recuperação |
+| 1.0.1 | 26/12/2026 | 100 | Captura antiga | Identificada como ilustrativa (2019) |
+| 1.0.1 | 26/12/2026 | 115 | Definição de upstream | Separados o branch e o remote |
+| 1.0.1 | 26/12/2026 | Sumário, 74, 86 e outras | Links não clicáveis | Links ativados |
+| 1.0.1 | 26/12/2026 | 11, 21, 85, 116, 118 e 119 | Diagramação, QR Code, preço, cartões e links | Revisados |
+
+## Histórico de revisões anteriores
+
 | Data | Versão do livro | Capítulo | O que mudou |
 |---|---|---|---|
 | 26/12/2026 | 1ª edição (revisão de 26/12/2026) | 1, 2FA, segurança, publicação e glossário | Balão e espaçamento, QR Code de exemplo, custos das proteções, preço, upstream, cartões e links |

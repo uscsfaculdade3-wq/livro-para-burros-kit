@@ -89,6 +89,8 @@ echo Preparando arquivos do Kit...
 rem Ignorar os fragmentos de texto acidentais.
 rem Os arquivos permanecem no computador.
 git -c core.safecrlf=false add -A -- . ^
+ ":(exclude)ENVIAR PRO GITHUB*.bat" ^
+ ":(exclude)**/ENVIAR PRO GITHUB*.bat" ^
  ":(exclude)CLAUDE.md" ^
  ":(exclude).claude" ^
  ":(exclude).env" ^
@@ -256,5 +258,4 @@ goto FIM
 :FIM
 if exist "%LOG%" del /q "%LOG%" >nul 2>nul
 echo.
-pause
-endlocal
+pauseendlocal
