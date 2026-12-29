@@ -4,6 +4,23 @@ Correções técnicas do livro, por versão.
 
 | Versão | Data | Página | Problema | Correção |
 |---|---|---|---|---|
+| 1.0.3 | 29/12/2026 | 83 a 87 | Faltava um guia prático de segurança | 5 páginas novas |
+| 1.0.3 | 29/12/2026 | 103 a 109 | Versões, releases, CI/CD, compartilhamento e fork incompletos | 7 páginas novas |
+| 1.0.3 | 29/12/2026 | 92 | O site era publicado mesmo com o teste falhando | publicar.yml roda o testar.sh antes |
+| 1.0.3 | 29/12/2026 | 65 | git reset --hard descrito como apagando o que não foi salvo | Apaga o que não tem commit |
+| 1.0.3 | 29/12/2026 | 75 | Exemplo do teste citava o título, que ele não confere | Exemplo com o pão francês |
+| 1.0.3 | 29/12/2026 | 91 | Frase sobre quando fazer o commit | Só o envio fica para depois |
+| 1.0.3 | 29/12/2026 | 31, 32, 76 a 82, 94 a 102, 120 e 125 | Botões e menus ainda traduzidos | Nome em inglês, como aparece na tela |
+| 1.0.3 | 29/12/2026 | 110 a 115 | Faltavam Markdown, arquivos grandes, erro de login, Discussions, Wiki, Gist, Codespaces, CLI, celular e Copilot | 6 páginas novas |
+| 1.0.3 | 29/12/2026 | 85 | Depois de limpar o histórico, a pasta antiga podia reenviar a senha | Aviso para clonar de novo |
+| 1.0.3 | 29/12/2026 | 104 e 107 | Tag criada duas vezes; git revert falhava após merge | Aviso para pular; botão Revert |
+| 1.0.3 | 29/12/2026 | Várias | Menus atuais do GitHub, jargão e passos que faltavam | Ajustes e notas no pé das páginas |
+| 1.0.3 | 29/12/2026 | 29, 74, 91, 92 e 136 | Links e QR Code do kit não abriam | Apontam para o endereço atual do kit |
+
+A numeração das linhas 1.0.3 é a nova (144 páginas). As linhas abaixo usam a numeração antiga: some 5 a partir da página 83 e 18 a partir da 98.
+
+| Versão | Data | Página | Problema | Correção |
+|---|---|---|---|---|
 | 1.0.2 | 27/12/2026 | 19 a 24, 41 a 43, 55, 56, 81, 82, 97, 102 a 108 | Botões e telas com nome traduzido | Nome em inglês, como aparece na tela |
 | 1.0.2 | 27/12/2026 | 37 | Texto interno dentro da caixa de comandos | Removido |
 | 1.0.2 | 27/12/2026 | 31 e 38 | Códigos de commit diferentes entre si | Padronizados |

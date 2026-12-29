@@ -12,7 +12,7 @@ No começo, o seu projeto terá menos produtos e menos estilos. Isso é normal. 
 |---|---|
 | Cardápio e README | 5 |
 | Panetone | 9 |
-| Endereço no README | 10 |
+| Endereço no README da padaria (este arquivo é o do kit) | 10 |
 | `.gitignore` | 13 |
 | `testar.sh` e `testar.yml` | 14 |
 | Visual do site e `publicar.yml` | 16 |
